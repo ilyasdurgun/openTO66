@@ -116,7 +116,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Xcode 26 sec
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '26.0'
+
       - name: Flutter kur
+    
         run: |
           git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
